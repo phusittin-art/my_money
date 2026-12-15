@@ -381,7 +381,7 @@ function availableBalance(){
 }
 
 function saveGoal(){
-  goal=Math.max(0,numberValue(document.getElementById('goal').value));
+  goal=Math.max(0,numberValue(document.getElementById('goal').value=goal?goal.toLocaleString('en-US',{maximumFractionDigits:2}):'';));
   persist();
   render();
   alert('บันทึกเป้าหมายแล้ว 🎯');
