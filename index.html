@@ -7,57 +7,30 @@
 <title>My Money</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap');
-
 :root{
-  --purple:#7565e8;
-  --purple2:#9588ff;
-  --blue:#62b8f5;
-  --green:#35bd91;
-  --red:#f17d91;
-  --ink:#292943;
-  --muted:#9292a9;
-  --bg:#f6f7ff;
-  --white:#fff;
+--purple:#7565e8;--blue:#62b8f5;--green:#35bd91;
+--red:#f17d91;--ink:#292943;--muted:#9292a9;--bg:#f6f7ff;
 }
 *{box-sizing:border-box}
-body{
-  margin:0;background:var(--bg);color:var(--ink);
-  font-family:'Kanit',sans-serif;padding-bottom:95px;
-}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Kanit',sans-serif;padding-bottom:95px}
 button,input,select{font:inherit}
 button{cursor:pointer;border:0}
 .app{max-width:520px;margin:auto;min-height:100vh;padding:20px 17px}
 header{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
 .brand{display:flex;align-items:center;gap:10px}
-.logo{
-  width:45px;height:45px;border-radius:15px;
-  background:linear-gradient(135deg,#8d7aff,#5b9cf5);
-  display:grid;place-items:center;color:white;font-size:23px;
-  box-shadow:0 7px 18px #8172e944;
-}
+.logo{width:45px;height:45px;border-radius:15px;background:linear-gradient(135deg,#8d7aff,#5b9cf5);display:grid;place-items:center;color:white;font-size:23px;box-shadow:0 7px 18px #8172e944}
 .brand h1{font-size:21px;margin:0;font-weight:600}
 .brand small{display:block;color:var(--muted);font-size:11px;margin-top:-4px}
 .avatar{width:43px;height:43px;border-radius:50%;background:#eeeaff;display:grid;place-items:center;font-size:25px}
-.page{display:none}
-.page.active{display:block}
+.page{display:none}.page.active{display:block}
 .greeting{font-size:14px;color:var(--muted);margin-bottom:12px}
-.balance{
-  background:linear-gradient(130deg,#8170ef,#a08bff);
-  border-radius:25px;padding:22px;color:white;
-  box-shadow:0 12px 25px #8777e833;position:relative;overflow:hidden;
-}
-.balance:after{
-  content:"";position:absolute;width:180px;height:180px;border-radius:50%;
-  background:#ffffff15;right:-60px;top:-75px;
-}
+.balance{background:linear-gradient(130deg,#8170ef,#a08bff);border-radius:25px;padding:22px;color:white;box-shadow:0 12px 25px #8777e833;position:relative;overflow:hidden}
+.balance:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:#ffffff15;right:-60px;top:-75px}
 .balance .caption{font-size:13px;opacity:.85}
 .balance .amount{font-size:32px;font-weight:600;margin:5px 0 14px;word-break:break-word}
 .balance .sub{font-size:12px;opacity:.85}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}
-.stat{
-  background:white;border-radius:19px;padding:15px;
-  box-shadow:0 5px 18px #33333308;
-}
+.stat{background:white;border-radius:19px;padding:15px;box-shadow:0 5px 18px #33333308}
 .stat-icon{width:35px;height:35px;border-radius:12px;display:grid;place-items:center;font-size:18px;margin-bottom:9px}
 .in-icon{background:#e2f8ef}.out-icon{background:#fff0f2}
 .stat small{color:var(--muted);font-size:12px}
@@ -67,16 +40,13 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
 .section-head h2{font-size:17px;margin:0;font-weight:500}
 .link{background:none;color:var(--purple);font-size:12px}
 .quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.quick button{
-  background:white;border-radius:17px;padding:15px 5px;
-  color:var(--ink);box-shadow:0 5px 18px #33333308;
-}
-.quick .qicon{font-size:24px;display:block;margin-bottom:5px}
+.quick button{background:white;border-radius:17px;padding:15px 5px;color:var(--ink);box-shadow:0 5px 18px #33333308}
+.qicon{font-size:24px;display:block;margin-bottom:5px}
 .quick span:last-child{font-size:12px}
 .card{background:white;border-radius:21px;padding:17px;box-shadow:0 5px 18px #33333308}
 .chart{height:145px;display:flex;align-items:flex-end;justify-content:space-around;gap:8px;padding-top:15px}
 .bar-wrap{height:100%;flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px}
-.bar{width: min(25px,80%);min-height:3px;border-radius:8px 8px 3px 3px;background:linear-gradient(#9e91ff,#7160e8)}
+.bar{width:min(25px,80%);min-height:3px;border-radius:8px 8px 3px 3px;background:linear-gradient(#9e91ff,#7160e8)}
 .bar-label{font-size:10px;color:var(--muted)}
 .empty{text-align:center;color:var(--muted);font-size:13px;padding:22px 5px}
 .record{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid #f1f0f8}
@@ -90,25 +60,15 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
 .form-card h2{font-size:19px;margin:0 0 16px}
 .field{margin-bottom:15px}
 .field label{display:block;font-size:13px;margin-bottom:6px;color:#55556e}
-.field input,.field select{
-  width:100%;padding:13px 14px;border:1px solid #e9e8f3;
-  border-radius:13px;background:#fafaff;outline:none;color:var(--ink);
-}
+.field input,.field select{width:100%;padding:13px 14px;border:1px solid #e9e8f3;border-radius:13px;background:#fafaff;outline:none;color:var(--ink)}
 .field input:focus,.field select:focus{border-color:var(--purple)}
 .type-switch{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:17px}
 .type-switch button{padding:12px;border-radius:13px;background:#f3f2fa;color:#777}
 .type-switch button.selected.income{background:#e3f8ef;color:#239c71}
 .type-switch button.selected.expense{background:#fff0f2;color:#e56b83}
-.primary{
-  width:100%;padding:14px;border-radius:14px;color:white;font-weight:500;
-  background:linear-gradient(120deg,#8271ef,#6d9cf5);
-  box-shadow:0 7px 16px #8172e933;
-}
+.primary{width:100%;padding:14px;border-radius:14px;color:white;font-weight:500;background:linear-gradient(120deg,#8271ef,#6d9cf5);box-shadow:0 7px 16px #8172e933}
 .secondary{background:#f0effb;color:var(--purple);padding:10px 14px;border-radius:12px}
-.goal-card{
-  background:linear-gradient(135deg,#fff,#f1efff);
-  border-radius:22px;padding:20px;text-align:center;
-}
+.goal-card{background:linear-gradient(135deg,#fff,#f1efff);border-radius:22px;padding:20px;text-align:center}
 .pig{font-size:65px;margin:5px}
 .goal-card h2{font-size:19px;margin:5px}
 .goal-card .saved{font-size:27px;color:var(--purple);font-weight:600}
@@ -118,12 +78,7 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
 .filter-row{display:flex;gap:8px;margin-bottom:13px}
 .filter-row button{padding:8px 13px;border-radius:20px;background:white;color:#777;font-size:12px}
 .filter-row button.selected{background:var(--purple);color:white}
-.bottom{
-  position:fixed;bottom:0;left:0;right:0;z-index:5;
-  background:#ffffffed;backdrop-filter:blur(12px);
-  border-top:1px solid #eeeefa;padding:9px max(12px,calc((100vw - 490px)/2)) 12px;
-  display:flex;justify-content:space-around;
-}
+.bottom{position:fixed;bottom:0;left:0;right:0;z-index:5;background:#ffffffed;backdrop-filter:blur(12px);border-top:1px solid #eeeefa;padding:9px max(12px,calc((100vw - 490px)/2)) 12px;display:flex;justify-content:space-around}
 .bottom button{background:none;color:#a1a0b5;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:55px}
 .bottom button span{font-size:21px}
 .bottom button.active{color:var(--purple);font-weight:600}
@@ -133,373 +88,397 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
 <body>
 <div class="app">
 <header>
-  <div class="brand">
-    <div class="logo">฿</div>
-    <div><h1>My Money</h1><small>จัดการเงินในแบบของคุณ</small></div>
-  </div>
-  <div class="avatar">🐻</div>
+<div class="brand">
+<div class="logo">฿</div>
+<div><h1>My Money</h1><small>จัดการเงินในแบบของคุณ</small></div>
+</div>
+<div class="avatar">🐻</div>
 </header>
 
 <section id="home" class="page active">
-  <div class="greeting">สวัสดี 👋 มาดูสถานะการเงินของคุณกัน</div>
-  <div class="balance">
-    <div class="caption">💰 เงินคงเหลือที่ใช้ได้</div>
-    <div class="amount" id="balance">฿0.00</div>
-    <div class="sub">ไม่รวมเงินออมที่แยกเก็บไว้</div>
-  </div>
-  <div class="stats">
-    <div class="stat">
-      <div class="stat-icon in-icon">↙️</div>
-      <small>รายรับทั้งหมด</small>
-      <strong class="green" id="income">฿0.00</strong>
-    </div>
-    <div class="stat">
-      <div class="stat-icon out-icon">↗️</div>
-      <small>รายจ่ายทั้งหมด</small>
-      <strong class="red" id="expense">฿0.00</strong>
-    </div>
-  </div>
-  <div class="section-head"><h2>⚡ เมนูลัด</h2></div>
-  <div class="quick">
-    <button onclick="showPage('add')"><span class="qicon">➕</span><span>เพิ่มรายการ</span></button>
-    <button onclick="showPage('savings')"><span class="qicon">🐷</span><span>เงินออม</span></button>
-    <button onclick="showPage('history')"><span class="qicon">📋</span><span>ประวัติ</span></button>
-  </div>
-  <div class="section-head"><h2>📊 ภาพรวม 7 วัน</h2></div>
-  <div class="card"><div class="chart" id="chart"></div></div>
-  <div class="section-head"><h2>🧾 รายการล่าสุด</h2><button class="link" onclick="showPage('history')">ดูทั้งหมด →</button></div>
-  <div class="card" id="recent"></div>
+<div class="greeting">สวัสดี 👋 มาดูสถานะการเงินของคุณกัน</div>
+<div class="balance">
+<div class="caption">💰 เงินคงเหลือที่ใช้ได้</div>
+<div class="amount" id="balance">฿0.00</div>
+<div class="sub">ไม่รวมเงินออมที่แยกเก็บไว้</div>
+</div>
+<div class="stats">
+<div class="stat">
+<div class="stat-icon in-icon">↙️</div>
+<small>รายรับทั้งหมด</small>
+<strong class="green" id="income">฿0.00</strong>
+</div>
+<div class="stat">
+<div class="stat-icon out-icon">↗️</div>
+<small>รายจ่ายทั้งหมด</small>
+<strong class="red" id="expense">฿0.00</strong>
+</div>
+</div>
+<div class="section-head"><h2>⚡ เมนูลัด</h2></div>
+<div class="quick">
+<button onclick="showPage('add')"><span class="qicon">➕</span><span>เพิ่มรายการ</span></button>
+<button onclick="showPage('savings')"><span class="qicon">🐷</span><span>เงินออม</span></button>
+<button onclick="showPage('history')"><span class="qicon">📋</span><span>ประวัติ</span></button>
+</div>
+<div class="section-head"><h2>📊 ภาพรวม 7 วัน</h2></div>
+<div class="card"><div class="chart" id="chart"></div></div>
+<div class="section-head"><h2>🧾 รายการล่าสุด</h2><button class="link" onclick="showPage('history')">ดูทั้งหมด →</button></div>
+<div class="card" id="recent"></div>
 </section>
 
 <section id="add" class="page">
-  <div class="form-card">
-    <h2>✏️ บันทึกรายการ</h2>
-    <div class="type-switch">
-      <button id="incomeBtn" class="selected income" onclick="setType('income')">↙️ รายรับ</button>
-      <button id="expenseBtn" onclick="setType('expense')">↗️ รายจ่าย</button>
-    </div>
-    <div class="field">
-      <label>จำนวนเงิน (บาท)</label>
-      <input id="amount" type="text" inputmode="decimal" placeholder="เช่น 1,000.00">
-    </div>
-    <div class="field">
-      <label>รายละเอียด</label>
-      <input id="desc" type="text" placeholder="เช่น เงินเดือน, ซื้ออาหาร">
-    </div>
-    <div class="field">
-      <label>หมวดหมู่</label>
-      <select id="category">
-        <option value="ทั่วไป">ทั่วไป</option>
-        <option value="อาหาร">🍜 อาหาร</option>
-        <option value="เดินทาง">🚗 เดินทาง</option>
-        <option value="ช้อปปิ้ง">🛍️ ช้อปปิ้ง</option>
-        <option value="บ้าน">🏠 บ้าน</option>
-        <option value="สุขภาพ">💊 สุขภาพ</option>
-        <option value="เงินเดือน">💼 เงินเดือน</option>
-        <option value="ธุรกิจ">🏪 ธุรกิจ</option>
-        <option value="อื่นๆ">📦 อื่นๆ</option>
-      </select>
-    </div>
-    <div class="field">
-      <label>วันที่</label>
-      <input id="date" type="date">
-    </div>
-    <button class="primary" onclick="addRecord()">บันทึกรายการ ✨</button>
-  </div>
+<div class="form-card">
+<h2>✏️ บันทึกรายการ</h2>
+<div class="type-switch">
+<button id="incomeBtn" class="selected income" onclick="setType('income')">↙️ รายรับ</button>
+<button id="expenseBtn" onclick="setType('expense')">↗️ รายจ่าย</button>
+</div>
+<div class="field">
+<label>จำนวนเงิน (บาท)</label>
+<input id="amount" type="text" inputmode="decimal" placeholder="เช่น 1,000.00">
+</div>
+<div class="field">
+<label>รายละเอียด</label>
+<input id="desc" type="text" placeholder="เช่น เงินเดือน, ซื้ออาหาร">
+</div>
+<div class="field">
+<label>หมวดหมู่</label>
+<select id="category">
+<option value="ทั่วไป">ทั่วไป</option>
+<option value="อาหาร">🍜 อาหาร</option>
+<option value="เดินทาง">🚗 เดินทาง</option>
+<option value="ช้อปปิ้ง">🛍️ ช้อปปิ้ง</option>
+<option value="บ้าน">🏠 บ้าน</option>
+<option value="สุขภาพ">💊 สุขภาพ</option>
+<option value="เงินเดือน">💼 เงินเดือน</option>
+<option value="ธุรกิจ">🏪 ธุรกิจ</option>
+<option value="อื่นๆ">📦 อื่นๆ</option>
+</select>
+</div>
+<div class="field">
+<label>วันที่</label>
+<input id="date" type="date">
+</div>
+<button class="primary" onclick="addRecord()">บันทึกรายการ ✨</button>
+</div>
 </section>
 
 <section id="savings" class="page">
-  <div class="section-head"><h2>🐷 เงินออมของฉัน</h2></div>
-  <div class="goal-card">
-    <div class="pig">🐷</div>
-    <h2>เงินออมสะสม</h2>
-    <div class="saved" id="savingTotal">฿0.00</div>
-    <div class="goal-note">ยอดเงินที่แยกเก็บไว้</div>
-    <div class="progress"><div id="progress"></div></div>
-    <div class="goal-note" id="progressText">0% ของเป้าหมาย</div>
-  </div>
-  <div class="form-card" style="margin-top:15px">
-    <h2>🎯 ตั้งเป้าหมายเงินออม</h2>
-    <div class="field">
-      <label>เป้าหมาย (บาท)</label>
-      <input id="goal" type="text" inputmode="decimal" placeholder="เช่น 10,000">
-    </div>
-    <button class="primary" onclick="saveGoal()">บันทึกเป้าหมาย</button>
-  </div>
-  <div class="form-card" style="margin-top:15px">
-    <h2>💵 จัดการเงินออม</h2>
-    <div class="field">
-      <label>จำนวนเงิน</label>
-      <input id="savingAmount" type="text" inputmode="decimal" placeholder="จำนวนเงิน">
-    </div>
-    <button class="primary" onclick="moveSaving('add')">เพิ่มเงินออม</button>
-    <button class="secondary" style="width:100%;margin-top:10px" onclick="moveSaving('remove')">ถอนเงินออมกลับมาใช้</button>
-    <p class="note">การเพิ่มเงินออมจะหักจากเงินคงเหลือที่ใช้ได้</p>
-  </div>
+<div class="section-head"><h2>🐷 เงินออมของฉัน</h2></div>
+<div class="goal-card">
+<div class="pig">🐷</div>
+<h2>เงินออมสะสม</h2>
+<div class="saved" id="savingTotal">฿0.00</div>
+<div class="goal-note">ยอดเงินที่แยกเก็บไว้</div>
+<div class="progress"><div id="progress"></div></div>
+<div class="goal-note" id="progressText">0% ของเป้าหมาย</div>
+</div>
+<div class="form-card" style="margin-top:15px">
+<h2>🎯 ตั้งเป้าหมายเงินออม</h2>
+<div class="field">
+<label>เป้าหมาย (บาท)</label>
+<input type="text" inputmode="decimal" id="goal" placeholder="เช่น 10,000">
+</div>
+<button class="primary" onclick="saveGoal()">บันทึกเป้าหมาย</button>
+</div>
+<div class="form-card" style="margin-top:15px">
+<h2>💵 จัดการเงินออม</h2>
+<div class="field">
+<label>จำนวนเงิน</label>
+<input id="savingAmount" type="text" inputmode="decimal" placeholder="จำนวนเงิน">
+</div>
+<button class="primary" onclick="moveSaving('add')">เพิ่มเงินออม</button>
+<button class="secondary" style="width:100%;margin-top:10px" onclick="moveSaving('remove')">ถอนเงินออมกลับมาใช้</button>
+<p class="note">การเพิ่มเงินออมจะหักจากเงินคงเหลือที่ใช้ได้</p>
+</div>
 </section>
 
 <section id="history" class="page">
-  <div class="section-head"><h2>📋 ประวัติรายการ</h2></div>
-  <div class="filter-row">
-    <button class="selected" onclick="setFilter('all',this)">ทั้งหมด</button>
-    <button onclick="setFilter('income',this)">รายรับ</button>
-    <button onclick="setFilter('expense',this)">รายจ่าย</button>
-  </div>
-  <div class="card" id="historyList"></div>
+<div class="section-head"><h2>📋 ประวัติรายการ</h2></div>
+<div class="filter-row">
+<button class="selected" onclick="setFilter('all',this)">ทั้งหมด</button>
+<button onclick="setFilter('income',this)">รายรับ</button>
+<button onclick="setFilter('expense',this)">รายจ่าย</button>
+</div>
+<div class="card" id="historyList"></div>
 </section>
-
 </div>
 
 <nav class="bottom">
-  <button class="active" data-page="home" onclick="showPage('home')"><span>🏠</span>หน้าหลัก</button>
-  <button data-page="add" onclick="showPage('add')"><span>➕</span>บันทึก</button>
-  <button data-page="savings" onclick="showPage('savings')"><span>🐷</span>เงินออม</button>
-  <button data-page="history" onclick="showPage('history')"><span>📋</span>ประวัติ</button>
+<button class="active" data-page="home" onclick="showPage('home')"><span>🏠</span>หน้าหลัก</button>
+<button data-page="add" onclick="showPage('add')"><span>➕</span>บันทึก</button>
+<button data-page="savings" onclick="showPage('savings')"><span>🐷</span>เงินออม</button>
+<button data-page="history" onclick="showPage('history')"><span>📋</span>ประวัติ</button>
 </nav>
 
 <script>
-const DATA_KEY = 'mymoney_data';
-const GOAL_KEY = 'mymoney_goal';
+const DATA_KEY='mymoney_data';
+const GOAL_KEY='mymoney_goal';
 
-let records = [];
-let goal = 0;
-let currentType = 'income';
-let currentFilter = 'all';
+let records=[];
+let goal=0;
+let currentType='income';
+let currentFilter='all';
 
-try {
-  records = JSON.parse(localStorage.getItem(DATA_KEY) || '[]');
-  if (!Array.isArray(records)) records = [];
-} catch(e) { records = []; }
+try{
+records=JSON.parse(localStorage.getItem(DATA_KEY)||'[]');
+if(!Array.isArray(records))records=[];
+}catch(e){records=[]}
 
-goal = Number(localStorage.getItem(GOAL_KEY) || 0);
+goal=Number(localStorage.getItem(GOAL_KEY)||0);
 
 function persist(){
-  localStorage.setItem(DATA_KEY, JSON.stringify(records));
-  localStorage.setItem(GOAL_KEY, String(goal));
+localStorage.setItem(DATA_KEY,JSON.stringify(records));
+localStorage.setItem(GOAL_KEY,String(goal));
 }
 
 function numberValue(value){
-  return Number(String(value || '').replace(/,/g,'').replace(/[^\d.-]/g,'')) || 0;
+return Number(String(value||'').replace(/,/g,'').replace(/[^\d.-]/g,''))||0;
 }
 
 function formatMoney(value){
-  return Number(value || 0).toLocaleString('en-US',{
-    minimumFractionDigits:2,maximumFractionDigits:2
-  });
+return Number(value||0).toLocaleString('en-US',{
+minimumFractionDigits:2,maximumFractionDigits:2
+});
 }
 
+/* จัดรูปแบบตัวเลขและใส่จุลภาคอัตโนมัติ */
 function formatField(el){
-  let old = el.value;
-  let cursor = el.selectionStart || old.length;
-  let digitsBefore = old.slice(0,cursor).replace(/\D/g,'').length;
-  let raw = old.replace(/,/g,'').replace(/[^\d.]/g,'');
-  let parts = raw.split('.');
-  let integer = parts.shift() || '';
-  let decimal = parts.join('').slice(0,2);
-  integer = integer.replace(/\B(?=(\d{3})+(?!\d))/g,',');
-  let result = integer;
-  if(raw.includes('.')) result += '.' + decimal;
-  el.value = result;
+const old=el.value;
+const cursor=el.selectionStart===null?old.length:el.selectionStart;
+const digitsBefore=old.slice(0,cursor).replace(/\D/g,'').length;
+const raw=old.replace(/,/g,'').replace(/[^\d.]/g,'');
+const parts=raw.split('.');
+let integer=parts.shift()||'';
+const decimal=parts.join('').slice(0,2);
 
-  let pos = 0, count = 0;
-  while(pos < result.length && count < digitsBefore){
-    if(/\d/.test(result[pos])) count++;
-    pos++;
-  }
-  el.setSelectionRange(pos,pos);
+integer=integer.replace(/\B(?=(\d{3})+(?!\d))/g,',');
+let result=integer;
+if(raw.includes('.'))result+='.'+decimal;
+
+el.value=result;
+
+let pos=0,count=0;
+while(pos<result.length&&count<digitsBefore){
+if(/\d/.test(result[pos]))count++;
+pos++;
+}
+el.setSelectionRange(pos,pos);
 }
 
+/* ใช้กับช่องจำนวนเงินทุกช่อง */
 ['amount','goal','savingAmount'].forEach(id=>{
-  const el = document.getElementById(id);
-  el.addEventListener('input',()=>formatField(el));
+const el=document.getElementById(id);
+el.addEventListener('input',()=>formatField(el));
 });
 
 function showPage(page){
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  document.getElementById(page).classList.add('active');
-  document.querySelectorAll('.bottom button').forEach(b=>{
-    b.classList.toggle('active',b.dataset.page===page);
-  });
-  if(page==='add' && !document.getElementById('date').value){
-    document.getElementById('date').value=new Date().toISOString().slice(0,10);
-  }
-  render();
-  window.scrollTo(0,0);
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(page).classList.add('active');
+
+document.querySelectorAll('.bottom button').forEach(b=>{
+b.classList.toggle('active',b.dataset.page===page);
+});
+
+if(page==='add'&&!document.getElementById('date').value){
+document.getElementById('date').value=new Date().toISOString().slice(0,10);
+}
+render();
+window.scrollTo(0,0);
 }
 
 function setType(type){
-  currentType=type;
-  document.getElementById('incomeBtn').classList.toggle('selected',type==='income');
-  document.getElementById('expenseBtn').classList.toggle('selected',type==='expense');
+currentType=type;
+document.getElementById('incomeBtn').classList.toggle('selected',type==='income');
+document.getElementById('expenseBtn').classList.toggle('selected',type==='expense');
 }
 
 function addRecord(){
-  const amount=numberValue(document.getElementById('amount').value);
-  const desc=document.getElementById('desc').value.trim();
-  const date=document.getElementById('date').value;
-  const category=document.getElementById('category').value;
+const amount=numberValue(document.getElementById('amount').value);
+const desc=document.getElementById('desc').value.trim();
+const date=document.getElementById('date').value;
+const category=document.getElementById('category').value;
 
-  if(amount<=0){alert('กรุณากรอกจำนวนเงินให้ถูกต้อง');return;}
-  if(!desc){alert('กรุณากรอกรายละเอียด');return;}
-  if(!date){alert('กรุณาเลือกวันที่');return;}
+if(amount<=0){alert('กรุณากรอกจำนวนเงินให้ถูกต้อง');return;}
+if(!desc){alert('กรุณากรอกรายละเอียด');return;}
+if(!date){alert('กรุณาเลือกวันที่');return;}
 
-  records.unshift({
-    type:currentType,
-    desc:desc,
-    amount:amount,
-    date:date,
-    category:category
-  });
+records.unshift({
+type:currentType,
+desc:desc,
+amount:amount,
+date:date,
+category:category
+});
 
-  persist();
-  document.getElementById('amount').value='';
-  document.getElementById('desc').value='';
-  showPage('home');
-  alert('บันทึกรายการเรียบร้อยแล้ว 🎉');
+persist();
+document.getElementById('amount').value='';
+document.getElementById('desc').value='';
+showPage('home');
+alert('บันทึกรายการเรียบร้อยแล้ว 🎉');
 }
 
 function totals(){
-  let income=0,expense=0;
-  records.forEach(r=>{
-    if(r.type==='income') income+=Number(r.amount)||0;
-    else if(r.type==='expense') expense+=Number(r.amount)||0;
-  });
-  return {income,expense};
+let income=0,expense=0;
+records.forEach(r=>{
+if(r.type==='income')income+=Number(r.amount)||0;
+else if(r.type==='expense')expense+=Number(r.amount)||0;
+});
+return{income,expense};
 }
 
 function savingTotal(){
-  return records.reduce((sum,r)=>{
-    if(r.type==='saving_add') return sum+(Number(r.amount)||0);
-    if(r.type==='saving_remove') return sum-(Number(r.amount)||0);
-    return sum;
-  },0);
+return records.reduce((sum,r)=>{
+if(r.type==='saving_add')return sum+(Number(r.amount)||0);
+if(r.type==='saving_remove')return sum-(Number(r.amount)||0);
+return sum;
+},0);
 }
 
 function availableBalance(){
-  const t=totals();
-  return t.income-t.expense-savingTotal();
+const t=totals();
+return t.income-t.expense-savingTotal();
 }
 
 function saveGoal(){
-  goal=Math.max(0,numberValue(document.getElementById('goal').value=goal?goal.toLocaleString('en-US',{maximumFractionDigits:2}):'';));
-  persist();
-  render();
-  alert('บันทึกเป้าหมายแล้ว 🎯');
+goal=Math.max(0,numberValue(document.getElementById('goal').value));
+persist();
+render();
+alert('บันทึกเป้าหมายแล้ว 🎯');
 }
 
 function moveSaving(action){
-  const amount=numberValue(document.getElementById('savingAmount').value);
-  if(amount<=0){alert('กรุณากรอกจำนวนเงิน');return;}
+const amount=numberValue(document.getElementById('savingAmount').value);
+if(amount<=0){alert('กรุณากรอกจำนวนเงิน');return;}
 
-  if(action==='add' && amount>availableBalance()){
-    alert('ยอดเงินคงเหลือไม่เพียงพอ');return;
-  }
-  if(action==='remove' && amount>savingTotal()){
-    alert('เงินออมมีไม่เพียงพอ');return;
-  }
+if(action==='add'&&amount>availableBalance()){
+alert('ยอดเงินคงเหลือไม่เพียงพอ');return;
+}
+if(action==='remove'&&amount>savingTotal()){
+alert('เงินออมมีไม่เพียงพอ');return;
+}
 
-  records.unshift({
-    type:action==='add'?'saving_add':'saving_remove',
-    desc:action==='add'?'เพิ่มเงินออม':'ถอนเงินออม',
-    amount:amount,
-    date:new Date().toISOString().slice(0,10),
-    category:'เงินออม'
-  });
-  document.getElementById('savingAmount').value='';
-  persist();
-  render();
-  alert(action==='add'?'เพิ่มเงินออมแล้ว 🐷':'ถอนเงินออมแล้ว');
+records.unshift({
+type:action==='add'?'saving_add':'saving_remove',
+desc:action==='add'?'เพิ่มเงินออม':'ถอนเงินออม',
+amount:amount,
+date:new Date().toISOString().slice(0,10),
+category:'เงินออม'
+});
+
+document.getElementById('savingAmount').value='';
+persist();
+render();
+alert(action==='add'?'เพิ่มเงินออมแล้ว 🐷':'ถอนเงินออมแล้ว');
 }
 
 function dateText(date){
-  if(!date)return '';
-  const d=new Date(date+'T00:00:00');
-  return d.toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'});
+if(!date)return'';
+const d=new Date(date+'T00:00:00');
+return d.toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'});
 }
 
 function iconFor(r){
-  if(r.type==='income')return '💰';
-  if(r.type==='expense')return '🛍️';
-  if(r.type==='saving_add')return '🐷';
-  return '💵';
+if(r.type==='income')return'💰';
+if(r.type==='expense')return'🛍️';
+if(r.type==='saving_add')return'🐷';
+return'💵';
 }
 
 function recordHTML(r){
-  const positive=r.type==='income'||r.type==='saving_remove';
-  const prefix=positive?'+':'−';
-  const color=positive?'green':'red';
-  return `<div class="record">
-    <div class="record-icon">${iconFor(r)}</div>
-    <div class="record-info">
-      <strong>${escapeHTML(r.desc||'รายการ')}</strong>
-      <small>${escapeHTML(r.category||'ทั่วไป')} · ${dateText(r.date)}</small>
-    </div>
-    <div class="record-value ${color}">${prefix}฿${formatMoney(r.amount)}</div>
-  </div>`;
+const positive=r.type==='income'||r.type==='saving_remove';
+const prefix=positive?'+':'−';
+const color=positive?'green':'red';
+return `<div class="record">
+<div class="record-icon">${iconFor(r)}</div>
+<div class="record-info">
+<strong>${escapeHTML(r.desc||'รายการ')}</strong>
+<small>${escapeHTML(r.category||'ทั่วไป')} · ${dateText(r.date)}</small>
+</div>
+<div class="record-value ${color}">${prefix}฿${formatMoney(r.amount)}</div>
+</div>`;
 }
 
 function escapeHTML(s){
-  return String(s).replace(/[&<>"']/g,c=>({
-    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-  }[c]));
+return String(s).replace(/[&<>"']/g,c=>({
+'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+}[c]));
 }
 
 function renderChart(){
-  const chart=document.getElementById('chart');
-  const days=[];
-  for(let i=6;i>=0;i--){
-    const d=new Date();
-    d.setDate(d.getDate()-i);
-    const key=d.toISOString().slice(0,10);
-    let total=0;
-    records.forEach(r=>{
-      if(r.date===key && r.type==='income')total+=Number(r.amount)||0;
-      if(r.date===key && r.type==='expense')total-=Number(r.amount)||0;
-    });
-    days.push({label:d.toLocaleDateString('th-TH',{weekday:'short'}),total});
-  }
-  const max=Math.max(1,...days.map(d=>Math.abs(d.total)));
-  chart.innerHTML=days.map(d=>{
-    const h=Math.max(4,Math.abs(d.total)/max*100);
-    return `<div class="bar-wrap">
-      <div class="bar" style="height:${h}%"></div>
-      <div class="bar-label">${d.label}</div>
-    </div>`;
-  }).join('');
+const chart=document.getElementById('chart');
+const days=[];
+
+for(let i=6;i>=0;i--){
+const d=new Date();
+d.setDate(d.getDate()-i);
+const key=d.toISOString().slice(0,10);
+let total=0;
+
+records.forEach(r=>{
+if(r.date===key&&r.type==='income')total+=Number(r.amount)||0;
+if(r.date===key&&r.type==='expense')total-=Number(r.amount)||0;
+});
+days.push({
+label:d.toLocaleDateString('th-TH',{weekday:'short'}),
+total:total
+});
+}
+
+const max=Math.max(1,...days.map(d=>Math.abs(d.total)));
+chart.innerHTML=days.map(d=>{
+const h=Math.max(4,Math.abs(d.total)/max*100);
+return `<div class="bar-wrap">
+<div class="bar" style="height:${h}%"></div>
+<div class="bar-label">${d.label}</div>
+</div>`;
+}).join('');
 }
 
 function render(){
-  const t=totals();
-  document.getElementById('balance').textContent='฿'+formatMoney(availableBalance());
-  document.getElementById('income').textContent='฿'+formatMoney(t.income);
-  document.getElementById('expense').textContent='฿'+formatMoney(t.expense);
+const t=totals();
 
-  document.getElementById('savingTotal').textContent='฿'+formatMoney(savingTotal());
-  document.getElementById('goal').value=goal?goal.toLocaleString('en-US',{maximumFractionDigits:2}):'';
-  const percent=goal>0?Math.min(100,savingTotal()/goal*100):0;
-  document.getElementById('progress').style.width=percent+'%';
-  document.getElementById('progressText').textContent=
-    goal>0?`${percent.toFixed(1)}% ของเป้าหมาย · เหลืออีก ฿${formatMoney(Math.max(0,goal-savingTotal()))}`:'ยังไม่ได้ตั้งเป้าหมาย';
+document.getElementById('balance').textContent='฿'+formatMoney(availableBalance());
+document.getElementById('income').textContent='฿'+formatMoney(t.income);
+document.getElementById('expense').textContent='฿'+formatMoney(t.expense);
 
-  const recent=records.filter(r=>r.type==='income'||r.type==='expense').slice(0,5);
-  document.getElementById('recent').innerHTML=recent.length?
-    recent.map(recordHTML).join(''):'<div class="empty">ยังไม่มีรายการ ลองเพิ่มรายการแรกกันเลย ✨</div>';
+document.getElementById('savingTotal').textContent='฿'+formatMoney(savingTotal());
 
-  const list=records.filter(r=>{
-    if(currentFilter==='all')return true;
-    return r.type===currentFilter;
-  });
-  document.getElementById('historyList').innerHTML=list.length?
-    list.map(recordHTML).join(''):'<div class="empty">ยังไม่มีประวัติรายการ</div>';
+/* แสดงเป้าหมายพร้อมจุลภาคทุกครั้ง */
+document.getElementById('goal').value=
+goal?goal.toLocaleString('en-US',{maximumFractionDigits:2}):'';
 
-  renderChart();
+const percent=goal>0?Math.min(100,savingTotal()/goal*100):0;
+document.getElementById('progress').style.width=percent+'%';
+
+document.getElementById('progressText').textContent=
+goal>0
+?`${percent.toFixed(1)}% ของเป้าหมาย · เหลืออีก ฿${formatMoney(Math.max(0,goal-savingTotal()))}`
+:'ยังไม่ได้ตั้งเป้าหมาย';
+
+const recent=records.filter(r=>r.type==='income'||r.type==='expense').slice(0,5);
+
+document.getElementById('recent').innerHTML=recent.length
+?recent.map(recordHTML).join('')
+:'<div class="empty">ยังไม่มีรายการ ลองเพิ่มรายการแรกกันเลย ✨</div>';
+
+const list=records.filter(r=>{
+if(currentFilter==='all')return true;
+return r.type===currentFilter;
+});
+
+document.getElementById('historyList').innerHTML=list.length
+?list.map(recordHTML).join('')
+:'<div class="empty">ยังไม่มีประวัติรายการ</div>';
+
+renderChart();
 }
 
 function setFilter(filter,button){
-  currentFilter=filter;
-  document.querySelectorAll('.filter-row button').forEach(b=>b.classList.remove('selected'));
-  button.classList.add('selected');
-  render();
+currentFilter=filter;
+document.querySelectorAll('.filter-row button').forEach(b=>b.classList.remove('selected'));
+button.classList.add('selected');
+render();
 }
 
 document.getElementById('date').value=new Date().toISOString().slice(0,10);
